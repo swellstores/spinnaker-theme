@@ -1,6 +1,6 @@
 {
   "note": "Written by wave/dev/build-theme.mjs. Do not edit files here: edit the core or the theme folder, then build.",
-  "core": "../../theme-core",
+  "core": "../../wave/theme-core",
   "theme": "../../theme-bold",
   "files": {
     ".gitignore": "3f4f172d3ad42d8c5678ad58211562d0d95ee9e897f579e139076d4ba7548b71",
@@ -51,7 +51,7 @@
     "theme/sections/product_band.tsx": "d546ae7b526a3a2e0c1d48aafb654ee94501200f65d19aadaffc5e9aa64ed4b0",
     "theme/sections/product_details.tsx": "c5ffb21c1fab78e32f6cf8b933dd9a7b4699a7c54b7b0280035b29b499a576d1",
     "theme/sections/product_grid.tsx": "944c64f885ada7633ba441780853a60462d2a477ff687109331e87cffd657d89",
-    "theme/sections/product_stage.tsx": "69f85f2775abb18ffd53c5d02439be42b6053706489724a3b203cfe0ffc0a663",
+    "theme/sections/product_stage.tsx": "00d7dca078a90d6039fa1557c567c8c28c6583c1ef75c52ef775ea30cefd79c7",
     "theme/sections/search_results.tsx": "b53c7decb404536571f528966765c7e123510863cd75f04c53fc8356021b277d",
     "theme/sections/statement_block.tsx": "df3ac425fd80d08901896a57fefcd16bb21f12aa85f0652085b3c4c5ffcd6f98",
     "theme/templates/account-login.json": "bcd28eb0a003b26774b0de1fcb1e4321803083099cb153b63d7f4d61d6d3cc6a",

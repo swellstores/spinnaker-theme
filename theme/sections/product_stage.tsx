@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import type { ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
+import type { IconName, ProductData, ProductList, SiteInfo, Translate } from 'ui-kit';
 import { Breadcrumbs, Icon, Image, pricesHiddenFor, ProductForm, RichText, SellList } from 'ui-kit';
 
 // The product page as two blocks: the photos on a tile of color (the chosen variant's photo large, the others as round
@@ -40,7 +40,7 @@ export const schema = {
 type Props = {
   blocks?: ReactElement[]; // core text blocks, under the buy box
   t: Translate; site?: SiteInfo; product?: ProductData | null; pairs?: ProductList | null; panel?: string; photo_tile?: string; show_attributes?: string;
-  points?: { icon?: string; text?: string }[]; details?: { title?: string; body?: string }[];
+  points?: { icon?: IconName; text?: string }[]; details?: { title?: string; body?: string }[];
 };
 
 const PANELS = ['soft', 'highlight', 'sand', 'page', 'dark'];
