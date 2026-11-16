@@ -1,13 +1,14 @@
 {
   "note": "Written by wave/dev/build-theme.mjs. Do not edit files here: edit the core or the theme folder, then build.",
-  "core": "../../theme-core",
+  "core": "../../wave/theme-core",
   "theme": "../../theme-bold",
   "files": {
     ".gitignore": "3f4f172d3ad42d8c5678ad58211562d0d95ee9e897f579e139076d4ba7548b71",
+    ".swellrc": "b2cc72d46df64a647b8dc7c3773eecb5782dc6a414a84699070bf99863438bc2",
     "DESCRIPTION.md": "941247042e4e7761c0e6d7b2f54a2f6e9b75522381154ee5981f1f3d68cd1776",
     "assets/preview-mobile.png": "112d5af419f0b3812ddf6f95c49edd383c69ab7ab05174652e73ae1fd8909688",
     "assets/preview.png": "cb80691e3558b068927617f1461c2c8451fafe08115621c2c7f9e12a6736eef6",
-    "swell.json": "cc2ca4f656fd681365ac15681f48532230ade8f8b98889f64ee203b74b6367b0",
+    "swell.json": "9cf0a0e60a15cf27eff802019d125bc45821b6c3829969e7a2c52bfdc15b40bd",
     "theme/blocks/collection_card.tsx": "2ca11a8f3a591fc835abc5ade4396b13cc8202908d0b8bff1d862df40d643f5f",
     "theme/blocks/hotspot.tsx": "b6384925cc674f15cc1fb1e4c30edb10e668bcbdc4c84a7633f6fd219f21ba94",
     "theme/blocks/link_column.tsx": "3d3bec86078dcf702fc8368d0ac8f1941217064b09350e060946e2dc6f04e8a8",
