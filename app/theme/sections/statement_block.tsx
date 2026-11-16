@@ -36,11 +36,15 @@ const CLASH: Record<string, Record<string, string>> = {
   page: { highlight: 'accent', soft: 'accent' },
 };
 
-// as large as asked, but the longest word always fits the container (about .9em a letter in the wide display face)
-const fit = (text: string, size: string) => {
-  const longest = Math.max(5, ...text.split(/\s+/).map((w) => [...w].length));
-  return `min(${size}, calc((min(100vw, var(--uk-container-wide)) - 2 * var(--uk-gutter) - var(--sb-room, 0px)) / ${(longest * 0.9).toFixed(2)}))`;
-};
+// Syne ExtraBold's letter widths in hundredths of an em (measured in Chrome); any other character counts 1.2em (more than
+// its widest digit), punctuation .6. ems(): a text's longest word in ems, a little over (the face's tight tracking isn't
+// taken off). fit(): a display heading's size, the size asked for but never so big that its longest word overflows its
+// column, the nearest element with container-type: inline-size (100cqi), less the sticker's room. Headings wrap only
+// between words.
+const GLYPHS = 'a106b110c99d110e99f67g97h101i36j36k94l36m165n100o102p106q110r56s84t63u100v92w146x98y93z90A116B114C132D130E114F113G134H128I42J100K122L94M158N130O133P118Q133R123S106T110U129V116W188X114Y107Z120';
+const WIDTH = new Map((GLYPHS.match(/[A-Za-z]\d+/g) ?? []).map((g) => [g[0], Number(g.slice(1)) / 100]));
+const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (WIDTH.get(c) ?? (/[.,:;'!-]/.test(c) ? 0.6 : 1.2)), 0))) * 1.03;
+const fit = (text: string, size: string) => `min(${size}, calc((100cqi - var(--sb-room, 0px)) / ${ems(text).toFixed(2)}))`;
 
 export const styles = `
 & .sb { position: relative; overflow: hidden; padding: clamp(64px, 9vw, 140px) 0; }
@@ -53,7 +57,8 @@ export const styles = `
 & .sb-2-highlight { --sb-two: var(--uk-color-highlight); --sb-two-on: var(--uk-color-heading); }
 & .sb-2-accent { --sb-two: var(--uk-color-accent); --sb-two-on: var(--uk-color-on-accent); }
 & .sb-2-soft { --sb-two: var(--uk-color-accent-soft); --sb-two-on: var(--uk-color-heading); }
-& .sb-words { position: relative; z-index: 1; margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: 1; letter-spacing: -.045em; text-wrap: balance; overflow-wrap: anywhere; }
+& .sb-words { position: relative; z-index: 1; margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: 1; letter-spacing: -.045em; text-wrap: balance; hyphens: manual; }
+& .sb-in { container-type: inline-size; }
 & .sb-words > span { display: block; }
 & .sb-two { color: var(--sb-two); }
 & .sb-eyebrow { margin: 0 0 var(--uk-space-5); font-size: var(--uk-text-sm); font-weight: 600; opacity: .9; }
@@ -84,7 +89,7 @@ export default function StatementBlock({ eyebrow, line_one, line_two, sticker, l
     <section className={`sb sb-${block} sb-2-${two_color}${sticker ? ' sb--sticker' : ''}`} style={{ ...sectionColours(colours) }}>
       <span className="sb-ring" aria-hidden="true" />
       {sticker ? <p className="sb-sticker">{sticker}</p> : null}
-      <div className="uk-container uk-container--wide" style={{ position: 'relative', textAlign: center ? 'center' : 'left' }}>
+      <div className="uk-container uk-container--wide sb-in" style={{ position: 'relative', textAlign: center ? 'center' : 'left' }}>
         {eyebrow ? <p className="sb-eyebrow">{eyebrow}</p> : null}
         <h2 className="sb-words" style={{ fontSize: fit(`${one} ${two}`, max), maxWidth: center ? undefined : '13ch', marginInline: center ? 'auto' : undefined }}>
           {one ? <span>{one}</span> : null}

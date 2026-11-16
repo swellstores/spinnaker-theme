@@ -2,8 +2,9 @@ import type { CollectionData } from 'ui-kit';
 import { Icon, Image, safeUrl } from 'ui-kit';
 
 // The store's categories as big tiles of flat color, each with its name set large, a round arrow and the category's own
-// photo in a circle (or filling the tile). Mixed colors take turns through the theme's block colors; one color paints
-// every tile. Nothing without categories.
+// photo in a circle (or filling the tile below the name). The name has its own band at the top, as large as its longest
+// word allows, at most three lines; the photo takes the room under it, so a long name never runs over the photo. Mixed
+// colors take turns through the theme's block colors; one color paints every tile. Nothing without categories.
 export const schema = {
   label: 'Category tiles',
   fields: [
@@ -24,8 +25,14 @@ type Props = {
 
 const MIXED = ['accent', 'highlight', 'dark', 'soft'];
 const ONE = ['accent', 'highlight', 'dark', 'soft', 'sand'];
-// a name's longest word in ems of the wide display face (about 1em a letter with a w or m), for its size
-const lengthOf = (name: string) => (Math.max(4, ...name.split(/\s+/).map((w) => [...w].length)) * 1.05).toFixed(2);
+// Syne ExtraBold's letter widths in hundredths of an em (measured in Chrome); any other character counts 1.2em (more than
+// its widest digit), punctuation .6. ems(): a text's longest word in ems, a little over (the face's tight tracking isn't
+// taken off). fit(): a display heading's size, the size asked for but never so big that its longest word overflows its
+// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words.
+const GLYPHS = 'a106b110c99d110e99f67g97h101i36j36k94l36m165n100o102p106q110r56s84t63u100v92w146x98y93z90A116B114C132D130E114F113G134H128I42J100K122L94M158N130O133P118Q133R123S106T110U129V116W188X114Y107Z120';
+const WIDTH = new Map((GLYPHS.match(/[A-Za-z]\d+/g) ?? []).map((g) => [g[0], Number(g.slice(1)) / 100]));
+const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (WIDTH.get(c) ?? (/[.,:;'!-]/.test(c) ? 0.6 : 1.2)), 0))) * 1.03;
+const fit = (text: string, size: string) => `min(${size}, calc(100cqi / ${ems(text).toFixed(2)}))`;
 const RATIO: Record<string, string> = { tall: '4 / 5', square: '1 / 1', wide: '4 / 3' };
 
 export const styles = `
@@ -37,15 +44,15 @@ export const styles = `
 & .tn-dark { --tn-bg: var(--uk-color-heading); --tn-fg: var(--uk-color-bg); --tn-ring: var(--uk-color-highlight); }
 & .ct { padding: var(--uk-section-md) 0; }
 & .ct-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: var(--uk-space-6); }
-& .ct-heading { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); font-size: clamp(38px, 5.4vw, 84px); line-height: .95; letter-spacing: -.035em; color: var(--uk-color-heading); text-wrap: balance; }
+& .ct-head > div { container-type: inline-size; flex: 1 1 18em; }
+& .ct-heading { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.035em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; }
 & .ct-grid { display: grid; grid-template-columns: repeat(var(--ct-cols), minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin: 0; padding: 0; list-style: none; }
-& .ct-tile { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; aspect-ratio: var(--ct-ratio); padding: clamp(18px, 2.2vw, 30px); overflow: hidden; border-radius: var(--uk-radius-lg); text-decoration: none; isolation: isolate; }
-& .ct-name { position: relative; z-index: 1; margin: 0; max-width: 11ch; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); font-size: min(clamp(28px, var(--ct-name), 64px), calc(((min(100vw, var(--uk-container-wide)) - 2 * var(--uk-gutter)) / var(--ct-cols) - 2 * clamp(18px, 2.2vw, 30px) - 8px) / var(--ct-len))); line-height: .95; letter-spacing: -.035em; overflow-wrap: anywhere; color: inherit; }
-& .ct-go { position: relative; z-index: 1; display: inline-grid; place-items: center; align-self: flex-end; width: 52px; height: 52px; border-radius: 50%; background: var(--tn-fg); color: var(--tn-bg); }
-& .ct-circle { position: absolute; z-index: 0; right: -12%; top: 18%; width: 72%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 8px var(--tn-ring); }
+& .ct-tile { --ct-pad: clamp(18px, 2.2vw, 30px); container-type: inline-size; position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; aspect-ratio: var(--ct-ratio); padding: var(--ct-pad); overflow: hidden; border-radius: var(--uk-radius-lg); text-decoration: none; isolation: isolate; }
+& .ct-name { margin: 0; max-width: 11ch; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.035em; color: inherit; hyphens: manual; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; padding-bottom: .12em; }
+& .ct-go { position: absolute; z-index: 1; right: var(--ct-pad); bottom: var(--ct-pad); display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--tn-fg); color: var(--tn-bg); }
+& .ct-circle { grid-row: 2; justify-self: end; align-self: center; height: min(100%, 72cqi); aspect-ratio: 1; margin-right: calc(-1 * var(--ct-pad) - 10cqi); border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 8px var(--tn-ring); }
 & .ct-circle > img, & .ct-fill > img { width: 100%; height: 100%; object-fit: cover; }
-& .ct-fill { position: absolute; z-index: 0; inset: 0; }
-& .ct-fill::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--tn-bg) 88%, transparent) 0, transparent 46%); }
+& .ct-fill { grid-row: 2; margin: 0 calc(-1 * var(--ct-pad)) calc(-1 * var(--ct-pad)); overflow: hidden; }
 & .ct-tile:focus-visible { outline: 3px solid var(--uk-color-heading); outline-offset: 4px; }
 @media (prefers-reduced-motion: no-preference) {
   & .ct-go { transition: transform .25s ease; }
@@ -59,7 +66,7 @@ export const styles = `
 @media (max-width: 560px) {
   & .ct-grid { --ct-cols: 1 !important; }
   & .ct-tile { aspect-ratio: 16 / 10; }
-  & .ct-circle { width: 52%; top: 12%; right: -6%; }
+  & .ct-circle { align-self: start; height: 48cqi; margin-right: calc(-1 * var(--ct-pad) - 5cqi); }
 }
 `;
 
@@ -68,6 +75,7 @@ export default function CategoryTiles({ eyebrow, heading, link_label, link_href,
   if (!items.length) return null;
   const cols = Math.min(items.length, 4);
   const to = { link: link_label ? safeUrl(link_href) : undefined };
+  const size = `clamp(28px, ${cols > 3 ? '3.4vw' : '4.4vw'}, 64px)`;
   const toneAt = (i: number) => (colors === 'mixed' || !ONE.includes(colors) ? MIXED.at(i % MIXED.length) : colors);
   return (
     <section className="ct">
@@ -76,17 +84,17 @@ export default function CategoryTiles({ eyebrow, heading, link_label, link_href,
           <div className="ct-head">
             <div>
               {eyebrow ? <p className="uk-eyebrow">{eyebrow}</p> : null}
-              {heading ? <h2 className="ct-heading">{heading}</h2> : null}
+              {heading ? <h2 className="ct-heading" style={{ fontSize: fit(heading, 'clamp(38px, 5.4vw, 84px)') }}>{heading}</h2> : null}
             </div>
             {to.link ? <a className="uk-link" href={to.link}>{link_label}</a> : null}
           </div>
         ) : null}
-        <ul className="ct-grid" style={{ '--ct-cols': String(cols), '--ct-ratio': RATIO[shape] ?? RATIO.tall, '--ct-name': cols > 3 ? '3.4vw' : '4.4vw' }}>
+        <ul className="ct-grid" style={{ '--ct-cols': String(cols), '--ct-ratio': RATIO[shape] ?? RATIO.tall }}>
           {items.map((c, i) => (
             <li key={c.id}>
               <a className={`tn tn-${toneAt(i)} ct-tile`} href={c.url}>
+                {heading ? <h3 className="ct-name" style={{ fontSize: fit(c.name, size) }}>{c.name}</h3> : <h2 className="ct-name" style={{ fontSize: fit(c.name, size) }}>{c.name}</h2>}
                 {c.image && photo === 'fill' ? <span className="ct-fill"><Image image={c.image} alt="" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 25vw" /></span> : null}
-                {heading ? <h3 className="ct-name" style={{ '--ct-len': lengthOf(c.name) }}>{c.name}</h3> : <h2 className="ct-name" style={{ '--ct-len': lengthOf(c.name) }}>{c.name}</h2>}
                 {c.image && photo === 'circle' ? <span className="ct-circle"><Image image={c.image} alt="" sizes="(max-width: 560px) 52vw, (max-width: 900px) 36vw, 18vw" /></span> : null}
                 <span className="ct-go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
               </a>

@@ -20,11 +20,14 @@ type Props = { t: Translate; collection?: CollectionData | null; heading?: strin
 
 const TONES = ['accent', 'highlight', 'dark', 'soft', 'sand'];
 
-// The name's size: as large as asked, but its longest word fits the band's text column (up to 1em a letter in the wide display face).
-const nameSize = (name: string) => {
-  const longest = Math.max(5, ...name.split(/\s+/).map((w) => [...w].length));
-  return `min(clamp(52px, 9vw, 144px), calc((min(100vw, var(--uk-container-wide)) * var(--cm-share) - 2 * var(--uk-gutter)) / ${longest}))`;
-};
+// Syne ExtraBold's letter widths in hundredths of an em (measured in Chrome); any other character counts 1.2em (more than
+// its widest digit), punctuation .6. ems(): a text's longest word in ems, a little over (the face's tight tracking isn't
+// taken off). fit(): a display heading's size, the size asked for but never so big that its longest word overflows its
+// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words.
+const GLYPHS = 'a106b110c99d110e99f67g97h101i36j36k94l36m165n100o102p106q110r56s84t63u100v92w146x98y93z90A116B114C132D130E114F113G134H128I42J100K122L94M158N130O133P118Q133R123S106T110U129V116W188X114Y107Z120';
+const WIDTH = new Map((GLYPHS.match(/[A-Za-z]\d+/g) ?? []).map((g) => [g[0], Number(g.slice(1)) / 100]));
+const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (WIDTH.get(c) ?? (/[.,:;'!-]/.test(c) ? 0.6 : 1.2)), 0))) * 1.03;
+const fit = (text: string, size: string) => `min(${size}, calc(100cqi / ${ems(text).toFixed(2)}))`;
 
 export const styles = `
 & .tn { background: var(--tn-bg); color: var(--tn-fg); }
@@ -34,10 +37,11 @@ export const styles = `
 & .tn-accent { --tn-bg: var(--uk-color-accent); --tn-fg: var(--uk-color-on-accent); --tn-fg2: var(--uk-color-on-accent); --tn-pop: var(--uk-color-highlight); }
 & .tn-dark { --tn-bg: var(--uk-color-heading); --tn-fg: var(--uk-color-bg); --tn-fg2: color-mix(in srgb, var(--uk-color-bg) 82%, var(--uk-color-heading)); --tn-pop: var(--uk-color-highlight); }
 & .tn-in { --uk-color-heading: var(--tn-fg); --uk-color-ink: var(--tn-fg); --uk-color-text-muted: var(--tn-fg2); --uk-color-text-subtle: var(--tn-fg2); --uk-color-accent-text: var(--tn-fg); --uk-color-outline: var(--tn-fg); --uk-color-line: color-mix(in srgb, var(--tn-fg) 22%, transparent); }
-& .cm { --cm-share: 1; position: relative; overflow: hidden; padding: clamp(32px, 5vw, 72px) 0 clamp(40px, 6vw, 88px); }
+& .cm { position: relative; overflow: hidden; padding: clamp(32px, 5vw, 72px) 0 clamp(40px, 6vw, 88px); }
 & .cm-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
-& .cm-grid--photo { --cm-share: .62; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-& .cm-name { margin: var(--uk-space-4) 0 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .9; letter-spacing: -.045em; color: var(--tn-fg); text-wrap: balance; overflow-wrap: anywhere; }
+& .cm-grid--photo { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+& .cm-words { container-type: inline-size; }
+& .cm-name { margin: var(--uk-space-4) 0 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .9; letter-spacing: -.045em; color: var(--tn-fg); text-wrap: balance; hyphens: manual; }
 & .cm-text { margin: var(--uk-space-4) 0 0; max-width: 56ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.5; color: var(--tn-fg2); }
 & .cm-kids { display: flex; flex-wrap: wrap; gap: 10px; margin: var(--uk-space-6) 0 0; padding: 0; list-style: none; }
 & .cm-kid { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 2px solid var(--tn-fg); border-radius: var(--uk-radius-pill); color: var(--tn-fg); font-weight: 600; text-decoration: none; }
@@ -47,7 +51,7 @@ export const styles = `
 & .cm-photo > img { width: 100%; height: 100%; object-fit: cover; }
 & .cm-disc { position: absolute; right: -7vw; top: -9vw; width: 30vw; aspect-ratio: 1; border-radius: 50%; background: var(--tn-pop); opacity: .95; }
 @media (max-width: 900px) {
-  & .cm-grid--photo { --cm-share: 1; grid-template-columns: minmax(0, 1fr); }
+  & .cm-grid--photo { grid-template-columns: minmax(0, 1fr); }
   & .cm-photo { display: none; }
   & .cm-disc { width: 44vw; right: -14vw; top: -16vw; }
 }
@@ -66,9 +70,9 @@ export default function CollectionMasthead({ t, collection, heading, description
       {photo ? null : <span className="cm-disc" aria-hidden="true" />}
       <div className="tn-in uk-container uk-container--wide" style={{ position: 'relative' }}>
         <div className={photo ? 'cm-grid cm-grid--photo' : 'cm-grid'}>
-          <div>
+          <div className="cm-words">
             {c ? <Breadcrumbs items={[t('navigation.home') ? { name: t('navigation.home'), url: '/' } : null, c.parent, { name: c.name, url: c.url }]} label={t('navigation.breadcrumb')} /> : null}
-            {title ? <h1 className="cm-name" style={{ fontSize: nameSize(title) }}>{title}</h1> : null}
+            {title ? <h1 className="cm-name" style={{ fontSize: fit(title, 'clamp(52px, 9vw, 144px)') }}>{title}</h1> : null}
             {text.slice(0, 3).map((x, i) => <p key={i} className="cm-text">{x}</p>)}
             {children.length ? (
               <nav aria-label={t('collection.subcategories') || undefined}>

@@ -37,13 +37,14 @@ type Props = {
 const TONES = ['accent', 'highlight', 'dark', 'soft', 'sand', 'page'];
 const toneOf = (v: unknown, dflt: string) => (typeof v === 'string' && TONES.includes(v) ? v : dflt);
 
-// The title's size: the size asked for, but never so big that its longest word overflows its block. Syne's heavy
-// 800 is wide: about .85em a letter in lowercase; .9 leaves room.
-function titleSize(title: string, huge: boolean) {
-  const longest = Math.max(5, ...title.split(/\s+/).map((w) => [...w].length));
-  const max = huge ? 'clamp(54px, 9.4vw, 150px)' : 'clamp(44px, 6.6vw, 104px)';
-  return `min(${max}, calc((100vw * var(--hr-share) - 2 * var(--hr-pad)) / ${(longest * 0.9).toFixed(2)}))`;
-}
+// Syne ExtraBold's letter widths in hundredths of an em (measured in Chrome); any other character counts 1.2em (more than
+// its widest digit), punctuation .6. ems(): a text's longest word in ems, a little over (the face's tight tracking isn't
+// taken off). fit(): a display heading's size, the size asked for but never so big that its longest word overflows its
+// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words.
+const GLYPHS = 'a106b110c99d110e99f67g97h101i36j36k94l36m165n100o102p106q110r56s84t63u100v92w146x98y93z90A116B114C132D130E114F113G134H128I42J100K122L94M158N130O133P118Q133R123S106T110U129V116W188X114Y107Z120';
+const WIDTH = new Map((GLYPHS.match(/[A-Za-z]\d+/g) ?? []).map((g) => [g[0], Number(g.slice(1)) / 100]));
+const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (WIDTH.get(c) ?? (/[.,:;'!-]/.test(c) ? 0.6 : 1.2)), 0))) * 1.03;
+const fit = (text: string, size: string) => `min(${size}, calc(100cqi / ${ems(text).toFixed(2)}))`;
 
 export const styles = `
 & .tn { background: var(--tn-bg); color: var(--tn-fg); }
@@ -55,12 +56,12 @@ export const styles = `
 & .tn-accent { --tn-bg: var(--uk-color-accent); --tn-fg: var(--uk-color-on-accent); --tn-fg2: var(--uk-color-on-accent); --tn-btn: var(--uk-color-highlight); --tn-on: var(--uk-color-heading); --tn-link: var(--uk-color-on-accent); --tn-pop: var(--uk-color-highlight); --tn-deep: var(--uk-color-heading); }
 & .tn-dark { --tn-bg: var(--uk-color-heading); --tn-fg: var(--uk-color-bg); --tn-fg2: color-mix(in srgb, var(--uk-color-bg) 82%, var(--uk-color-heading)); --tn-btn: var(--uk-color-highlight); --tn-on: var(--uk-color-heading); --tn-link: var(--uk-color-highlight); --tn-pop: var(--uk-color-accent); --tn-deep: var(--uk-color-accent); }
 & .tn-in { --uk-color-bg: var(--tn-bg); --uk-color-surface: var(--tn-bg); --uk-color-heading: var(--tn-fg); --uk-color-ink: var(--tn-fg); --uk-color-text-muted: var(--tn-fg2); --uk-color-text-subtle: var(--tn-fg2); --uk-color-accent: var(--tn-btn); --uk-color-on-accent: var(--tn-on); --uk-color-accent-text: var(--tn-link); --uk-color-line: color-mix(in srgb, var(--tn-fg) 22%, transparent); --uk-color-line-strong: var(--tn-fg); --uk-color-outline: var(--tn-fg); --uk-color-tile: color-mix(in srgb, var(--tn-fg) 9%, var(--tn-bg)); }
-& .hr { padding: 0; --hr-share: .58; --hr-pad: clamp(24px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: var(--hr-height); }
+& .hr { padding: 0; --hr-pad: clamp(24px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: var(--hr-height); }
 & .hr--left { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 & .hr--left > .hr-photo { order: -1; }
-& .hr--solo { --hr-share: 1; grid-template-columns: minmax(0, 1fr); }
-& .hr-words { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--uk-space-5); padding: var(--hr-pad); }
-& .hr-title { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .92; letter-spacing: -.04em; color: var(--uk-color-heading); text-wrap: balance; overflow-wrap: anywhere; }
+& .hr--solo { grid-template-columns: minmax(0, 1fr); }
+& .hr-words { container-type: inline-size; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--uk-space-5); padding: var(--hr-pad); }
+& .hr-title { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .92; letter-spacing: -.04em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; }
 & .hr-eyebrow { margin: 0; display: inline-flex; align-self: flex-start; padding: 6px 14px; border: 2px solid currentColor; border-radius: var(--uk-radius-pill); font-size: var(--uk-text-sm); font-weight: 600; }
 & .hr-text { margin: 0; max-width: 34ch; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.4; color: var(--uk-color-text-muted); }
 & .hr-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -73,7 +74,7 @@ export const styles = `
 & .hr-bars { width: 30%; height: 34%; left: 10%; top: 12%; background: repeating-linear-gradient(90deg, var(--tn-fg) 0 10px, transparent 10px 22px); }
 & .hr-dot { width: 14%; aspect-ratio: 1; right: 18%; bottom: 14%; border-radius: 50%; background: var(--uk-color-bg); box-shadow: 0 0 0 6px var(--tn-fg); }
 @media (max-width: 900px) {
-  & .hr, & .hr--left { --hr-share: 1; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  & .hr, & .hr--left { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   & .hr--left > .hr-photo { order: 0; }
   & .hr-words { padding-top: calc(var(--hr-pad) * 1.6); }
   & .hr-photo { min-height: 0; aspect-ratio: 5 / 4; }
@@ -96,7 +97,7 @@ export default function ColorHero({ site, eyebrow, title, text, cta_label, cta_h
       <div className={own ? undefined : `tn tn-${words}`} style={{ display: 'flex', ...sectionColours(colours) }}>
         <div className={own ? 'hr-words' : 'tn-in hr-words'} style={{ flex: '1 1 auto' }}>
           {eyebrow ? <p className="hr-eyebrow">{eyebrow}</p> : null}
-          {heading ? <h1 className="hr-title" style={{ fontSize: titleSize(heading, huge) }}>{heading}</h1> : null}
+          {heading ? <h1 className="hr-title" style={{ fontSize: fit(heading, huge ? 'clamp(54px, 9.4vw, 150px)' : 'clamp(44px, 6.6vw, 104px)') }}>{heading}</h1> : null}
           {text ? <p className="hr-text">{text}</p> : null}
           {to.cta || to.second ? (
             <div className="hr-actions">

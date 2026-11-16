@@ -46,11 +46,14 @@ type Props = {
 const PANELS = ['soft', 'highlight', 'sand', 'page', 'dark'];
 const TILES = ['sand', 'highlight', 'soft', 'accent'];
 
-// The name's size: big, but its longest word always fits the buy box (up to 1em a letter in the wide display face).
-const nameSize = (name: string) => {
-  const longest = Math.max(6, ...name.split(/\s+/).map((w) => [...w].length));
-  return `min(clamp(38px, 5vw, 76px), calc(var(--ps-col) / ${longest}))`;
-};
+// Syne ExtraBold's letter widths in hundredths of an em (measured in Chrome); any other character counts 1.2em (more than
+// its widest digit), punctuation .6. ems(): a text's longest word in ems, a little over (the face's tight tracking isn't
+// taken off). fit(): a display heading's size, the size asked for but never so big that its longest word overflows its
+// column, the nearest element with container-type: inline-size (100cqi). Headings wrap only between words.
+const GLYPHS = 'a106b110c99d110e99f67g97h101i36j36k94l36m165n100o102p106q110r56s84t63u100v92w146x98y93z90A116B114C132D130E114F113G134H128I42J100K122L94M158N130O133P118Q133R123S106T110U129V116W188X114Y107Z120';
+const WIDTH = new Map((GLYPHS.match(/[A-Za-z]\d+/g) ?? []).map((g) => [g[0], Number(g.slice(1)) / 100]));
+const ems = (text: string) => Math.max(4, ...text.split(/\s+/).map((w) => [...w].reduce((n, c) => n + (WIDTH.get(c) ?? (/[.,:;'!-]/.test(c) ? 0.6 : 1.2)), 0))) * 1.03;
+const fit = (text: string, size: string) => `min(${size}, calc(100cqi / ${ems(text).toFixed(2)}))`;
 
 export const styles = `
 & .tn { background: var(--tn-bg); color: var(--tn-fg); }
@@ -62,7 +65,7 @@ export const styles = `
 & .tn-accent { --tn-bg: var(--uk-color-accent); --tn-fg: var(--uk-color-on-accent); --tn-fg2: var(--uk-color-on-accent); --tn-btn: var(--uk-color-highlight); --tn-on: var(--uk-color-heading); --tn-link: var(--uk-color-on-accent); }
 & .tn-dark { --tn-bg: var(--uk-color-heading); --tn-fg: var(--uk-color-bg); --tn-fg2: color-mix(in srgb, var(--uk-color-bg) 82%, var(--uk-color-heading)); --tn-btn: var(--uk-color-highlight); --tn-on: var(--uk-color-heading); --tn-link: var(--uk-color-highlight); }
 & .tn-in { --uk-color-bg: var(--tn-bg); --uk-color-surface: var(--tn-bg); --uk-color-heading: var(--tn-fg); --uk-color-ink: var(--tn-fg); --uk-color-text-muted: var(--tn-fg2); --uk-color-text-subtle: var(--tn-fg2); --uk-color-accent: var(--tn-btn); --uk-color-on-accent: var(--tn-on); --uk-color-accent-text: var(--tn-link); --uk-color-line: color-mix(in srgb, var(--tn-fg) 22%, transparent); --uk-color-line-strong: var(--tn-fg); --uk-color-outline: var(--tn-fg); --uk-color-tile: color-mix(in srgb, var(--tn-fg) 9%, var(--tn-bg)); --uk-color-muted-bg: color-mix(in srgb, var(--tn-fg) 6%, var(--tn-bg)); }
-& .ps { --ps-pad: clamp(22px, 3vw, 44px); --ps-col: calc(min(100vw, var(--uk-container-wide)) * .45 - 2 * var(--ps-pad) - var(--uk-gutter)); padding: var(--uk-space-6) 0 var(--uk-section-md); }
+& .ps { --ps-pad: clamp(22px, 3vw, 44px); padding: var(--uk-space-6) 0 var(--uk-section-md); }
 & .ps-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); align-items: start; }
 & .ps-photos { position: sticky; top: calc(var(--uk-header-sticky, 0px) + 20px); display: grid; gap: 14px; padding: clamp(14px, 2vw, 28px); border-radius: var(--uk-radius-lg); }
 & .ps-main { aspect-ratio: 1 / 1; border-radius: var(--uk-radius-md); background: var(--uk-color-bg); }
@@ -71,8 +74,8 @@ export const styles = `
 & .ps-thumb[aria-current="true"] { border-color: var(--tn-fg); }
 & .ps-thumb > img { width: 100%; height: 100%; object-fit: cover; }
 & .ps-thumb:focus-visible { outline: 3px solid var(--tn-fg); outline-offset: 2px; }
-& .ps-panel { display: grid; gap: var(--uk-space-5); padding: var(--ps-pad); border-radius: var(--uk-radius-lg); }
-& .ps-name { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.04em; color: var(--uk-color-heading); text-wrap: balance; overflow-wrap: anywhere; }
+& .ps-panel { container-type: inline-size; display: grid; gap: var(--uk-space-5); padding: var(--ps-pad); border-radius: var(--uk-radius-lg); }
+& .ps-name { margin: 0; font-family: var(--uk-font-heading); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.04em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; }
 & .ps-rating { display: flex; align-items: center; gap: 10px; margin: 12px 0 0; font-size: var(--uk-text-sm); }
 & .ps-stars { display: inline-flex; gap: 2px; }
 & .ps-label { margin: 0 0 var(--uk-space-3); font-family: var(--uk-font-heading); font-size: var(--uk-text-md); font-weight: 800; color: var(--uk-color-heading); }
@@ -91,7 +94,7 @@ export const styles = `
 & .ps-notes .uk-disclosure { border-bottom: 2px solid var(--uk-color-line-strong); }
 & .ps-panel .uk-button--primary { min-height: 60px; font-size: var(--uk-text-md); }
 @media (max-width: 900px) {
-  & .ps { --ps-col: calc(100vw - 2 * var(--uk-gutter) - 2 * var(--ps-pad)); padding-top: var(--uk-space-4); }
+  & .ps { padding-top: var(--uk-space-4); }
   & .ps-grid { grid-template-columns: minmax(0, 1fr); }
   & .ps-photos { position: static; }
   & .ps-thumb { width: 56px; height: 56px; }
@@ -151,7 +154,7 @@ export default function ProductStage(p: Props) {
                 <div style={{ marginBottom: 'var(--uk-space-4)' }}>
                   <Breadcrumbs items={[t('navigation.home') ? { name: t('navigation.home'), url: '/' } : null, item.category, { name: item.name, url: item.url }]} label={t('navigation.breadcrumb')} />
                 </div>
-                {own ? <h1 className="ps-name" style={{ fontSize: nameSize(item.name) }}>{item.name}</h1> : <h2 className="ps-name" style={{ fontSize: nameSize(item.name) }}>{item.name}</h2>}
+                {own ? <h1 className="ps-name" style={{ fontSize: fit(item.name, 'clamp(38px, 5vw, 76px)') }}>{item.name}</h1> : <h2 className="ps-name" style={{ fontSize: fit(item.name, 'clamp(38px, 5vw, 76px)') }}>{item.name}</h2>}
                 {rating ? (
                   <p className="ps-rating">
                     <span className="ps-stars" aria-hidden="true">
