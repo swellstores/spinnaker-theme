@@ -1,0 +1,24 @@
+{
+  "id": "spinnaker",
+  "name": "Spinnaker",
+  "type": "theme",
+  "version": "0.1.0",
+  "description": "A bold, free theme of big type and blocks of color for any store",
+  "full_description": "Spinnaker is a free theme that sells with confidence: headlines as big as the screen allows, flat blocks of strong color, and thick outlines that make every product, category and button easy to spot. It fits any kind of store, from a handful of products to a few hundred, and every color, font and block can be changed in the editor.",
+  "price": 0,
+  "preview_src": "assets/preview.png",
+  "preview_mobile_src": "assets/preview-mobile.png",
+  "theme": {
+    "storefront": {
+      "app": "wave"
+    },
+    "listing": {
+      "industries": [],
+      "styles": ["bold"],
+      "features": ["filters", "quick_add", "subscriptions", "swatches"],
+      "catalog_sizes": ["few", "some"],
+      "best_for": "Any store that wants to look loud and confident"
+    },
+    "apps": []
+  }
+}
