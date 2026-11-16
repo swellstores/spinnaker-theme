@@ -144,7 +144,7 @@
     },
     {
       "slug": "candy-chocolate",
-      "name": "Candy & chocolate",
+      "name": "Sweets",
       "description": "Sour Kite Tails, chili mango chews and chunky chocolate bars with pretzels or popcorn baked right in.",
       "parent": null,
       "image": {
@@ -153,7 +153,7 @@
     },
     {
       "slug": "hot-sauce-shakers",
-      "name": "Hot sauce & shakers",
+      "name": "Heat",
       "description": "Three hot sauces from mild to Afterburner, a jar of crunchy chili crisp and our popcorn seasonings in shakers.",
       "parent": null,
       "image": {
@@ -2217,13 +2217,13 @@
             "items": []
           },
           {
-            "name": "Candy & chocolate",
+            "name": "Sweets",
             "type": "category",
             "value": "candy-chocolate",
             "items": []
           },
           {
-            "name": "Hot sauce & shakers",
+            "name": "Heat",
             "type": "category",
             "value": "hot-sauce-shakers",
             "items": []
@@ -2445,7 +2445,7 @@
       "sections": {
         "hero": {
           "eyebrow": "Fresh batch every Tuesday",
-          "title": "Snacks with a kick.",
+          "title": "Big kick, every bag.",
           "text": "Seasoned popcorn, crunchy chickpeas, sour candy and hot sauce, made loud in small batches in Columbus, Ohio.",
           "cta_label": "Shop snacks",
           "cta_href": "/products",
