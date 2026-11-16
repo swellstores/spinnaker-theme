@@ -1,17 +1,23 @@
-Spinnaker is a free theme that sells with confidence. Headlines are set as big as the screen allows in a wide, heavy display face, and every part of the page sits on a flat block of strong color: vermilion, sunshine yellow, deep ink and soft blush. Thick outlines and solid offset shadows make every product, category and button easy to spot. It suits any kind of store, from a handful of products to a few hundred.
+Spinnaker is a free theme for stores that want to be seen: big type, bright blocks of color, no shyness.
 
-**An opening that shouts.** The hero puts your headline on one block of color and your photo on another, side by side on wide screens and stacked on phones. With no photo yet, it shows a pattern of circles and stripes drawn in your theme's colors, so a new store looks finished from day one.
+It is bold, warm and playful, and it fits any kind of store: headlines as big as the screen allows in a wide, heavy display face, sections on flat blocks of vermilion, sunshine yellow, deep ink and soft blush, and cards with thick outlines and solid offset shadows. It works as well for a handful of products as for a few hundred.
 
-**Categories as color tiles.** Your Swell categories appear as big tiles that take turns through the theme's colors, each with its name set large, its own photo in a circle and a round arrow.
+**An opening that stands out.** The hero puts your headline on one block of color and your photo on another, side by side on wide screens and stacked on phones, or lets the headline run the full width on its own. With no photo yet, it shows a pattern of circles and stripes drawn in your theme's colors, so a new store looks finished from day one.
 
-**Product bands.** Grids or sideways rails of products on a band of any theme color, under a heading as large as you like. Cards show the second photo on hover, a "Save 20%" or "Sold out" sticker worked out from your own prices and stock, color dots from your swatches, the price on a pill and one-tap quick add. On category, search and all-products pages the same band adds the product count, sort, folded filters and page links.
+**Categories as color tiles.** Your categories appear as big tiles that take turns through the theme's colors, each with its name set large, its own photo in a circle (or filling the tile) and a round arrow.
 
-**A product page on two blocks.** Photos on a tile of color stay in view while the buy box scrolls beside them on its own block, with the product's name set very large. Options, stock, subscriptions, up-sells, the description, bundle items and attributes all come from Swell, and you can add promises, notes and text under the buy button.
+**Products on bands of color.** Show products as a grid or a sideways rail on a band of any theme color, under a heading as large as you like. Cards show a second photo on hover, a "Save 20%" or "Sold out" sticker from your own prices and stock, color dots, the price on a pill and quick add. On category, search and all-products pages the same band adds the product count, sort, folded filters and page links.
 
-**Brand voice, big.** A statement block sets two lines of your words across the page in two colors, with an optional round sticker. A color split pairs a photo with a block of words and a button, and feature blocks give up to four short points their own colors and big numbers.
+**A product page on two blocks.** The photos sit on a tile of color and stay in view while the buy box scrolls beside them on its own block, with the product's name set very large. Options, stock, subscriptions, pairings, the description and attributes come from Swell; add your own promises, notes and text under the buy button.
 
-**Every page, ready.** Category headers, cart, search, account, blog, policies and the not-found page are all built in, with a header and footer that appear on every page and shopper text you can edit in one place.
+**Your brand's voice, big.** A statement block sets two lines of your words across the page in two colors, with an optional round sticker. A color split pairs a photo with a block of words and a button, and feature blocks give up to four short points their own colors and big numbers.
 
-**Make it yours.** Change any color, font or block color in the editor and the whole theme follows. The default colors meet contrast guidelines, motion stops for shoppers who ask for less, and fonts load without shifting the page.
+**Your look, without code.** Every block takes one of the theme's colors, so changing a color in Wave's Theme tab recolors every block that uses it. Set fonts, type size, spacing, page width and buttons there too, or ask the agent to recolor the whole store.
 
-**Good to know.** Spinnaker is free and has no sections for a single industry: no size charts, wholesale tables or tiered clubs. Category photos show only when your categories have images in Swell.
+**Every page, built in.** Like every Wave theme, Spinnaker lays out every Swell page type: home, category, product, search, cart, account, blog, content pages, policies and more. The cart opens in a drawer, and customers can track orders, buy again and manage subscriptions. The header and footer are shared by every page, and every fixed word shoppers see is yours to reword in Store text.
+
+**Edit it in Wave.** Click any section or line of text to change it, and move, hide or add sections. Or ask Wave's AI agent in plain words; when Spinnaker has no section for what you want, it writes one in its style. Grids, categories, menus and the blog read your Swell data, so new products appear on their own.
+
+**Free.** Spinnaker costs nothing to install, customize or publish.
+
+**Good to know.** Category tiles look plainer without category images. The cart, search, account and blog pages keep a calmer layout in Spinnaker's colors and type. Spinnaker is a general theme, so it has no size charts, mega menu or sections made for one kind of store, and there is no photo zoom or quick view. Star ratings appear only with a reviews app installed.
