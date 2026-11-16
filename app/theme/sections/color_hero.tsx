@@ -10,8 +10,8 @@ export const schema = {
   label: 'Color block hero',
   fields: [
     { id: 'eyebrow', type: 'text', label: 'Eyebrow' },
-    { id: 'title', type: 'text', label: 'Title (empty: the store\'s name)', default: 'Made to stand out' },
-    { id: 'text', type: 'textarea', label: 'Text', default: 'Bright, useful things for every day.' },
+    { id: 'title', type: 'text', label: 'Title (empty: the store\'s name)', default: 'Discover our latest products' },
+    { id: 'text', type: 'textarea', label: 'Text', default: 'Shop new arrivals and best sellers.' },
     { id: 'cta_label', type: 'text', label: 'Button label', default: 'Shop all' },
     { id: 'cta_href', type: 'url', label: 'Button link', default: '/products' },
     { id: 'secondary_label', type: 'text', label: 'Second button label' },

@@ -7,9 +7,9 @@ export const schema = {
   label: 'Statement block',
   fields: [
     { id: 'eyebrow', type: 'text', label: 'Eyebrow' },
-    { id: 'line_one', type: 'text', label: 'First line', default: 'Bright ideas,' },
-    { id: 'line_two', type: 'text', label: 'Second line (in the second color)', default: 'built to last.' },
-    { id: 'sticker', type: 'text', label: 'Sticker (a few words; empty: no sticker)', default: 'New season' },
+    { id: 'line_one', type: 'text', label: 'First line', default: 'Shop the' },
+    { id: 'line_two', type: 'text', label: 'Second line (in the second color)', default: 'latest arrivals.' },
+    { id: 'sticker', type: 'text', label: 'Sticker (a few words; empty: no sticker)', default: 'New in' },
     { id: 'link_label', type: 'text', label: 'Button label', default: 'Shop now' },
     { id: 'link_href', type: 'url', label: 'Button link', default: '/products' },
     { id: 'size', type: 'select', label: 'Size', options: ['huge', 'large'], default: 'huge' },

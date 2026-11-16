@@ -8,8 +8,8 @@ export const schema = {
   label: 'Color split',
   fields: [
     { id: 'eyebrow', type: 'text', label: 'Eyebrow' },
-    { id: 'heading', type: 'text', label: 'Heading', default: 'Color your everyday' },
-    { id: 'text', type: 'textarea', label: 'Text', default: 'From the first thing you reach for in the morning to the last thing at night, find pieces that make the day a little brighter.' },
+    { id: 'heading', type: 'text', label: 'Heading', default: 'Our story' },
+    { id: 'text', type: 'textarea', label: 'Text', default: 'Learn more about who we are and what we make.' },
     { id: 'link_label', type: 'text', label: 'Button label', default: 'Explore the shop' },
     { id: 'link_href', type: 'url', label: 'Button link', default: '/products' },
     { id: 'image', type: 'image', label: 'Photo' },
