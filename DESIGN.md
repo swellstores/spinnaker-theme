@@ -27,7 +27,7 @@ accent, no monospace, no marquees or tickers; rounded corners and warm colors in
 | `statement_block` | Two lines of brand voice in two colors, round sticker | Settings |
 | `color_split` | Photo beside a color block with words and a button | Settings |
 | `feature_blocks` | Up to 4 points on colored blocks with big numbers | Settings (merchant's words) |
-| `product_stage` | Product page: photos on a color tile, buy box on a color block, name set huge; up-sells, attributes, promises, notes, 4 text blocks | Swell product |
+| `product_stage` | Product page: photos on a color tile, buy box on a color block, name set huge; the buy box is the core product blocks (ProductInfo, 2026-11-25): up-sells, attributes, promises, notes (collapsible rows), text, app blocks, styled by the section | Swell product |
 | `collection_masthead` | Category name huge on a color band, subcategories, photo circle | Swell category |
 
 Templates: home, product, collection, cart. Groups: core announcement + header; core footer on ink with sunshine
