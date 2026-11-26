@@ -23,7 +23,7 @@ accent, no monospace, no marquees or tickers; rounded corners and warm colors in
 |---|---|---|
 | `color_hero` | Words on one color block, photo or a drawn pattern on another | Settings; store name when the title is empty |
 | `category_tiles` | Categories as big color tiles with photo circles | Swell categories |
-| `product_band` | Product grid or rail on a color band; outlined cards with offset shadows; on a page's own list, count, sort, folded filters and pages | Swell products, prices, stock, swatches |
+| `product_band` | Product grid or rail on a color band; outlined cards with offset shadows (the name, a reviews app's stars under it, the price pill); on a page's own list, count, sort, folded filters and pages | Swell products, prices, stock, swatches, rating |
 | `statement_block` | Two lines of brand voice in two colors, round sticker | Settings |
 | `color_split` | Photo beside a color block with words and a button | Settings |
 | `feature_blocks` | Up to 4 points on colored blocks with big numbers | Settings (merchant's words) |
