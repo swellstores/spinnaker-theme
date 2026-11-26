@@ -98,16 +98,15 @@ export const styles = `
 & .ps-panel [data-block-type="product_rating"] .uk-stars { gap: 2px; color: inherit; }
 & .ps-panel [data-block-type="product_rating"] .uk-stars > svg { stroke: none; }
 & .ps-panel [data-block-type="product_rating"] .uk-stars > svg[fill="none"] { display: none; }
-& .ps-panel :is(.uk-pairs-heading, [data-block-type="bundle_items"] h2) { margin: 0 0 var(--uk-space-3); font-family: var(--uk-font-heading); font-size: var(--uk-text-md); font-weight: 800; color: var(--uk-color-heading); }
-& .ps-panel [data-block-type="bundle_items"] h2 { margin: 0 0 var(--uk-space-3) !important; font-size: var(--uk-text-md) !important; font-weight: 800 !important; color: var(--uk-color-heading) !important; }
+& .ps-panel :is(.uk-pairs-heading, .uk-bundle-heading) { margin: 0 0 var(--uk-space-3); font-family: var(--uk-font-heading); font-size: var(--uk-text-md); font-weight: 800; color: var(--uk-color-heading); }
 & .ps-panel [data-block-type="product_description"] > div { line-height: 1.6; }
 & .ps-panel [data-block-type="product_description"] > div > :first-child { margin-top: 0; }
-& .ps-panel [data-block-type="product_specs"] > dl { gap: 10px !important; padding: 0 !important; border: 0 !important; }
-& .ps-panel [data-block-type="product_specs"] > dl > div { padding: 14px 16px; border-radius: var(--uk-radius-md); background: var(--uk-color-bg); box-shadow: inset 0 0 0 2px var(--uk-color-line-strong); }
-& .ps-panel [data-block-type="product_specs"] dd { margin: 4px 0 0 !important; font-size: inherit !important; font-weight: 700 !important; }
-& .ps-panel [data-block-type="promises"] > ul { gap: 10px !important; padding: 0 !important; background: none !important; border-radius: 0 !important; color: inherit !important; }
-& .ps-panel [data-block-type="promises"] li { gap: 12px !important; }
-& .ps-panel [data-block-type="promises"] li > span { place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--uk-color-heading); color: var(--uk-color-bg) !important; }
+& .ps-panel .uk-specs { gap: 10px; padding: 0; border: 0; }
+& .ps-panel .uk-specs > div { padding: 14px 16px; border-radius: var(--uk-radius-md); background: var(--uk-color-bg); box-shadow: inset 0 0 0 2px var(--uk-color-line-strong); }
+& .ps-panel .uk-spec-value { margin: 4px 0 0; font-size: inherit; font-weight: 700; }
+& .ps-panel .uk-promises { gap: 10px; padding: 0; background: none; border-radius: 0; color: inherit; }
+& .ps-panel .uk-promise { gap: 12px; }
+& .ps-panel .uk-promise-icon { place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--uk-color-heading); color: var(--uk-color-bg); }
 & .ps-panel .uk-product-rows { border-top: 2px solid var(--uk-color-line-strong); }
 & .ps-panel .uk-product-rows .uk-disclosure { border-bottom: 2px solid var(--uk-color-line-strong); }
 & .ps-panel .uk-button--primary { min-height: 60px; font-size: var(--uk-text-md); }
