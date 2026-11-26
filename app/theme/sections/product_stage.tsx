@@ -93,7 +93,7 @@ export const styles = `
 & .ps-panel { container-type: inline-size; padding: var(--ps-pad); border-radius: var(--uk-radius-lg); }
 & .ps-panel [data-block]:empty { display: none; }
 & .ps-panel .uk-product-trail { margin-bottom: var(--uk-space-4); }
-& .ps-panel [data-block-type="product_title"] > .uk-heading { margin: 0 !important; font-family: var(--uk-font-heading); font-size: var(--ps-fit); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.04em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; }
+& .ps-panel [data-block-type="product_title"] > .uk-heading { margin: 0; font-family: var(--uk-font-heading); font-size: var(--ps-fit); font-weight: var(--uk-font-heading-weight, 800); line-height: .95; letter-spacing: -.04em; color: var(--uk-color-heading); text-wrap: balance; hyphens: manual; }
 & .ps-panel .uk-product-rating { gap: 10px; margin: 12px 0 0; color: inherit; }
 & .ps-panel [data-block-type="product_rating"] .uk-stars { gap: 2px; color: inherit; }
 & .ps-panel [data-block-type="product_rating"] .uk-stars > svg { stroke: none; }
