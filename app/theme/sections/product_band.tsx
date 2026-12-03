@@ -124,6 +124,7 @@ export const styles = `
   & .pb-sticker { top: 6px; left: 6px; padding: 4px 8px; font-size: 12px; }
   & .pb-price { padding: 4px 10px; font-size: 14px; }
 }
+@media (hover:none){& .pb-alt{display:none}}
 `;
 
 export default function ProductBand(p: Props) {
